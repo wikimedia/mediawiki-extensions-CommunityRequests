@@ -383,9 +383,8 @@ module.exports = exports = defineComponent( {
 		 */
 		function onUpdateSort( newSort ) {
 			tableSort.value = newSort;
-			// Jump to the first page
+			// Go to the first page. This emits 'load-more', which fetches the wishes.
 			table.value.onFirst();
-			fetchWishes();
 		}
 
 		/**

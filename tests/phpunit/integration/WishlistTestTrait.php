@@ -108,9 +108,6 @@ trait WishlistTestTrait {
 		array $data = [],
 		bool $markForTranslation = true,
 	): ?FocusArea {
-		if ( !$this->config->isFocusAreasEnabled() ) {
-			return null;
-		}
 		$defaultData = [
 			FocusArea::PARAM_TITLE => 'Test Focus Area',
 			FocusArea::PARAM_DESCRIPTION => 'This is a test focus area.',

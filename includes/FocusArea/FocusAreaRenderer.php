@@ -21,10 +21,6 @@ class FocusAreaRenderer extends AbstractRenderer {
 			return '';
 		}
 
-		if ( !$this->config->isFocusAreasEnabled() ) {
-			return $this->getErrorMessage( 'communityrequests-focus-areas-disabled', [] );
-		}
-
 		$args = $this->getArgs();
 		$args[ FocusArea::PARAM_DESCRIPTION ] ??= '';
 

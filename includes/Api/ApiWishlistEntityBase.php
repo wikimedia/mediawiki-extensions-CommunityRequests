@@ -66,15 +66,12 @@ abstract class ApiWishlistEntityBase extends ApiWishlistEditBase {
 		$oldEntity = null;
 
 		// Validations passed; Now we can safely generate a new ID.
-		if ( isset( $this->params[static::entityParam()] ) ) {
-			$title = Title::newFromText(
-				$this->store->getPagePrefix() .
-				$this->store->getIdFromInput( $this->params[static::entityParam()] )
-			);
+		$title = $this->getExistingEntityTitle();
+		if ( $title ) {
 			$oldEntity = $this->store->get( $title, null, AbstractWishlistStore::FETCH_WIKITEXT_TRANSLATED );
 		} else {
 			$id = $this->store->getNewId();
-			$title = Title::newFromText( $this->store->getPagePrefix() . $id );
+			$title = Title::newFromTextThrow( $this->store->getPagePrefix() . $id );
 		}
 		$entity = $this->getEntity( $title, $this->params );
 
@@ -100,6 +97,27 @@ abstract class ApiWishlistEntityBase extends ApiWishlistEditBase {
 		}
 		$ret = $resultData + $entity->toArray( $this->config );
 		$this->getResult()->addValue( null, $this->getModuleName(), $ret );
+	}
+
+	/**
+	 * Get the title of the entity to edit, from the entity parameter (static::entityParam()).
+	 *
+	 * The parameter can be a full page title or only the ID, such as 'W123' or '123'.
+	 * This can run before execute(), so it does not use $this->params.
+	 * The page does not need to exist.
+	 *
+	 * @return ?Title Null if the parameter is not set, which means a new entity is to be created.
+	 */
+	protected function getExistingEntityTitle(): ?Title {
+		$input = $this->extractRequestParams()[static::entityParam()] ?? null;
+		if ( $input === null ) {
+			return null;
+		}
+		$id = $this->store->getIdFromInput( $input );
+		if ( !$id ) {
+			$this->dieWithError( [ 'apierror-invalidtitle', wfEscapeWikiText( $input ) ] );
+		}
+		return Title::newFromText( $this->store->getPagePrefix() . $id );
 	}
 
 	/**

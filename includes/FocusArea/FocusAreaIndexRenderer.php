@@ -22,10 +22,6 @@ class FocusAreaIndexRenderer extends AbstractRenderer {
 			return '';
 		}
 
-		if ( !$this->config->isFocusAreasEnabled() ) {
-			return $this->getErrorMessage( 'communityrequests-focus-areas-disabled', [] );
-		}
-
 		$this->parser->addTrackingCategory( self::TRACKING_CATEGORY );
 		$outputHTML = '';
 

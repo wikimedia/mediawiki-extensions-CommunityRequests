@@ -144,6 +144,51 @@ class ApiFocusAreaEditTest extends ApiTestCase {
 		] );
 	}
 
+	public function testExecuteFocusAreasDisabledNonExistent(): void {
+		$this->overrideConfigValue( WishlistConfig::FOCUS_AREAS_ENABLED, false );
+		$this->expectException( ApiUsageException::class );
+		$this->expectApiErrorCode( 'focus-areas-disabled' );
+		$this->doApiRequestWithToken( [
+			'action' => 'focusareaedit',
+			'focusarea' => $this->config->getFocusAreaPagePrefix() . '999',
+			'status' => 'under-review',
+			'title' => 'My test focus area',
+			'description' => 'Description',
+			'created' => '2023-10-01T12:00:00Z',
+			'baselang' => 'en',
+		] );
+	}
+
+	public function testExecuteInvalidId(): void {
+		$this->expectException( ApiUsageException::class );
+		$this->expectApiErrorCode( 'invalidtitle' );
+		$this->doApiRequestWithToken( [
+			'action' => 'focusareaedit',
+			'focusarea' => 'not-an-id',
+			'status' => 'under-review',
+			'title' => 'My test focus area',
+			'description' => 'Description',
+			'created' => '2023-10-01T12:00:00Z',
+			'baselang' => 'en',
+		] );
+	}
+
+	public function testExecuteFocusAreasDisabledExisting(): void {
+		$this->overrideConfigValue( WishlistConfig::FOCUS_AREAS_ENABLED, false );
+		$focusArea = $this->insertTestFocusArea();
+		PermissionHooks::$allowManualEditing = true;
+		[ $ret ] = $this->doApiRequestWithToken( [
+			'action' => 'focusareaedit',
+			'focusarea' => $focusArea->getPage()->getDBkey(),
+			'status' => 'under-review',
+			'title' => 'Edited focus area',
+			'description' => 'Edited description',
+			'created' => '2023-10-01T12:00:00Z',
+			'baselang' => 'en',
+		] );
+		$this->assertSame( 'Edited focus area', $ret['focusareaedit']['title'] );
+	}
+
 	public function testExecuteNoPermission(): void {
 		$this->expectException( ApiUsageException::class );
 		$this->expectExceptionMessage(

@@ -34,10 +34,6 @@ class FocusAreaRendererTest extends MediaWikiIntegrationTestCase {
 			FocusArea::PARAM_SHORT_DESCRIPTION => 'A brief description of the focus area.',
 			FocusArea::PARAM_CREATED => '2023-10-01T12:00:00Z',
 		] );
-		if ( !$focusArea ) {
-			$this->expectNotToPerformAssertions();
-			return;
-		}
 		$this->assertGreaterThan( 0, $focusArea->getPage()->getId() );
 		$this->assertSame( $this->config->getStatusIdFromWikitextVal( 'in-progress' ), $focusArea->getStatus() );
 		$this->assertSame( 'Test Focus Area', $focusArea->getTitle() );
@@ -89,6 +85,18 @@ class FocusAreaRendererTest extends MediaWikiIntegrationTestCase {
 		}
 	}
 
+	public function testIndexFocusAreasDisabled(): void {
+		$this->overrideConfigValue( WishlistConfig::FOCUS_AREAS_ENABLED, false );
+		$this->insertTestFocusArea();
+		$indexTitle = Title::newFromText( $this->config->getFocusAreaIndexPage() );
+		$this->insertPage( $indexTitle, '{{#CommunityRequests:focus-area-index|lang=en}}' );
+		$text = $this->getServiceContainer()->getWikiPageFactory()
+			->newFromTitle( $indexTitle )
+			->getParserOutput( ParserOptions::newFromAnon(), null, true )
+			->getContentHolderText();
+		$this->assertStringContainsString( 'Test Focus Area', $text );
+	}
+
 	/**
 	 * @dataProvider provideTestErrorCategory
 	 */
@@ -102,9 +110,7 @@ class FocusAreaRendererTest extends MediaWikiIntegrationTestCase {
 			NS_MAIN
 		);
 		$categories = array_keys( $ret['title']->getParentCategories() );
-		if ( $enabled ) {
-			$this->assertContains( 'Category:Community_Wishlist/Focus_areas', $categories );
-		}
+		$this->assertContains( 'Category:Community_Wishlist/Focus_areas', $categories );
 		if ( $shouldBeInCategory ) {
 			$this->assertContains( 'Category:Pages_with_Community_Wishlist_errors', $categories );
 		} else {
@@ -129,7 +135,7 @@ class FocusAreaRendererTest extends MediaWikiIntegrationTestCase {
 			],
 			'focus areas disabled' => [
 				'{{#CommunityRequests: focus-area | title=FA when disabled | status=under-review | created=2023-10-01T12:00:00Z | baselang=en | description=Focus areas are disabled}}',
-				true,
+				false,
 				false,
 			],
 		];
@@ -164,6 +170,8 @@ class FocusAreaRendererTest extends MediaWikiIntegrationTestCase {
 
 	public function testFocusAreasDisabled(): void {
 		$this->overrideConfigValue( WishlistConfig::FOCUS_AREAS_ENABLED, false );
-		$this->assertNull( $this->insertTestFocusArea() );
+		$focusArea = $this->insertTestFocusArea();
+		$this->assertGreaterThan( 0, $focusArea->getPage()->getId() );
+		$this->assertSame( 'Test Focus Area', $focusArea->getTitle() );
 	}
 }

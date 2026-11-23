@@ -34,7 +34,8 @@ class SpecialEditFocusArea extends AbstractWishlistSpecialPage {
 
 	/** @inheritDoc */
 	public function execute( $par ) {
-		if ( !$this->config->isFocusAreasEnabled() ) {
+		// Allow edits to existing focus areas, but not the creation of new ones.
+		if ( !$this->config->isFocusAreasEnabled() && !$par ) {
 			$this->setHeaders();
 			$this->getOutput()->showErrorPage(
 				'communityrequests-editfocusarea',

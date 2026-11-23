@@ -14,7 +14,8 @@ class ApiFocusAreaEdit extends ApiWishlistEntityBase {
 
 	/** @inheritDoc */
 	public function execute() {
-		if ( !$this->config->isFocusAreasEnabled() ) {
+		// Allow edits to existing focus areas, but not the creation of new ones.
+		if ( !$this->config->isFocusAreasEnabled() && !$this->getExistingEntityTitle()?->exists() ) {
 			$this->dieWithError( 'apierror-focus-areas-disabled' );
 		}
 		$this->checkUserRightsAny( 'manage-wishlist' );

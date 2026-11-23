@@ -160,9 +160,9 @@ class ApiWishlistEditBase extends ApiBase {
 		// - communityrequests-vote-add-summary
 		// - communityrequests-vote-update-summary
 		// - communityrequests-vote-remove-summary
-		$summary = $this->msg( "communityrequests-vote-$summary-summary" )->text();
+		$summary = $this->msg( "communityrequests-vote-$summary-summary" )->inContentLanguage()->text();
 		if ( $comment ) {
-			$summary .= $this->msg( 'colon-separator' )->text() . $comment;
+			$summary .= $this->msg( 'colon-separator' )->inContentLanguage()->text() . $comment;
 		}
 
 		// Skip permission checks in PermissionHooks::onGetUserPermissionsErrorsExpensive()

@@ -115,6 +115,20 @@ class ApiWishlistVoteTest extends ApiTestCase {
 		$this->assertNull( $this->getVoteStore()->getForUser( $wish, $this->getTestSysop()->getUser() ) );
 	}
 
+	public function testEditSummaryInContentLanguage(): void {
+		$this->insertTestWish( $this->config->getWishPagePrefix() . '123' );
+		[ $ret ] = $this->doApiRequestWithToken( [
+			'action' => 'wishlistvote',
+			'entity' => 'W123',
+			'comment' => 'My comment',
+			'voteaction' => 'add',
+			'uselang' => 'qqx',
+		] );
+		$revision = $this->getServiceContainer()->getRevisionLookup()
+			->getRevisionById( $ret['wishlistvote']['newrevid'] );
+		$this->assertSame( 'Adding support vote: My comment', $revision->getComment()->text );
+	}
+
 	public function testAddVoteWithParsingFailure(): void {
 		$this->insertTestWish( $this->config->getWishPagePrefix() . '123' );
 		$this->expectApiErrorCode( 'wishlist-vote-parse' );

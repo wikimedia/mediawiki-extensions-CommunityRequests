@@ -7,6 +7,8 @@ use MediaWiki\Extension\CommunityRequests\AbstractRenderer;
 use MediaWiki\Html\Html;
 use MediaWiki\Title\Title;
 use MediaWiki\Title\TitleValue;
+use Wikimedia\Codex\Localization\MediaWikiLocalization;
+use Wikimedia\Codex\Utility\Codex;
 
 class WishRenderer extends AbstractRenderer {
 	public const WISH_TRACKING_CATEGORY = 'communityrequests-wish-category';
@@ -205,6 +207,9 @@ class WishRenderer extends AbstractRenderer {
 			)
 		);
 
+		// Discussion.
+		$discussionHtml = $this->getDivRaw( 'discussion', $this->getTalkPageButton() );
+
 		return Html::rawElement( 'div', [ 'class' => 'ext-communityrequests-wish' ],
 			$descHeading . $descHtml .
 			$focusAreaHeading . $focusArea .
@@ -213,8 +218,34 @@ class WishRenderer extends AbstractRenderer {
 			$audienceHeading . $audienceHtml .
 			$tasksHeading . $tasksHtml .
 			$detailsHeading . $detailsHtml .
+			$discussionHtml .
 			$this->getVotingSection( $this->config->isWishVotingEnabled() )
 		);
+	}
+
+	/**
+	 * Render a button that links to the talk page of the wish.
+	 *
+	 * @return string HTML
+	 */
+	private function getTalkPageButton(): string {
+		$basePage = $this->config->getCanonicalEntityPageRef( $this->parser->getPage() );
+		$talkPage = $basePage ? Title::newFromPageReference( $basePage )->getTalkPageIfDefined() : null;
+		if ( !$talkPage ) {
+			return '';
+		}
+
+		$button = ( new Codex( new MediaWikiLocalization( $this ) ) )->button()
+			->setLabel( $this->msg( 'communityrequests-discuss-wish' )->text() )
+			->setHref( $talkPage->getLocalURL() )
+			->setAction( 'progressive' )
+			->setWeight( 'primary' )
+			->setIconClass( 'ext-communityrequests-wish--speech-bubbles' )
+			->getHtml();
+
+		// The parser turns the indented lines of the Codex template into a
+		// <pre> block without this.
+		return trim( preg_replace( '/\s*\n\s*/', ' ', $button ) ?: $button );
 	}
 
 	/**

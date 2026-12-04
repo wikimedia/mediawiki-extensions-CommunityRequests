@@ -255,6 +255,42 @@ class WishRendererTest extends MediaWikiIntegrationTestCase {
 	}
 
 	/**
+	 * @dataProvider provideTalkPageButton
+	 */
+	public function testTalkPageButtonShownRegardlessOfStatus( string $status ): void {
+		$wish = $this->insertTestWish( data: [ Wish::PARAM_STATUS => $status ] );
+		$wishTitle = Title::newFromPageIdentity( $wish->getPage() );
+		$parserText = $this->getWikiPageFactory()->newFromTitle( $wishTitle )
+			->getParserOutput()->getContentHolderText();
+
+		$this->assertStringContainsString(
+			"href=\"{$wishTitle->getTalkPage()->getLocalURL()}\"",
+			$parserText
+		);
+	}
+
+	public static function provideTalkPageButton(): array {
+		return [
+			'voting open' => [ 'under-review' ],
+			'voting closed' => [ 'declined' ],
+		];
+	}
+
+	public function testTalkPageButtonOnTranslationSubpage(): void {
+		$wish = $this->insertTestWish( data: [ Wish::PARAM_TITLE => '<translate>Test wish</translate>' ] );
+		$wishTitle = Title::newFromPageIdentity( $wish->getPage() );
+		$wishFr = $this->insertTestWish( $wishTitle, 'fr', [ Wish::PARAM_BASE_LANG => 'en' ] );
+		$parserText = $this->getWikiPageFactory()
+			->newFromTitle( Title::newFromPageReference( $wishFr->getTranslationSubpage() ) )
+			->getParserOutput()->getContentHolderText();
+
+		$this->assertStringContainsString(
+			"href=\"{$wishTitle->getTalkPage()->getLocalURL()}\"",
+			$parserText
+		);
+	}
+
+	/**
 	 * The wish page must depend on its /Votes subpage, so that creating or
 	 * editing the subpage updates the wish page.
 	 *

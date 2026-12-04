@@ -290,6 +290,14 @@ module.exports = exports = defineComponent( {
 			{ value: 250 },
 			{ value: 500 }
 		];
+		/**
+		 * Seed for the random sort, which keeps the order the same across pages.
+		 *
+		 * The range matches what crwseed accepts in ApiQueryWishes.
+		 *
+		 * @type {number}
+		 */
+		const randomSeed = Math.floor( Math.random() * 0x100000000 );
 		const previousContinueValues = [];
 		let currentContinueValue = null;
 		let nextContinueValue = null;
@@ -319,6 +327,9 @@ module.exports = exports = defineComponent( {
 				crwlimit: limit.value,
 				crwcount: 1
 			};
+			if ( apiSort.value === 'random' ) {
+				params.crwseed = randomSeed;
+			}
 			if ( props.statuses.length ) {
 				params.crwstatuses = props.statuses.join( '|' );
 			}
@@ -464,7 +475,8 @@ module.exports = exports = defineComponent( {
 
 		watch( () => [ props.focusareas, props.statuses, props.tags ], () => {
 			// Ensure the wishlist is updated when filter props change.
-			fetchWishes();
+			// Jumping to the first page also fetches the wishes.
+			table.value.onFirst();
 
 			// Update column label for title/focus area if needed.
 			columnsConfig.title.label = props.focusareas.length === 1 ?

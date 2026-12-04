@@ -45,6 +45,7 @@
 	"apihelp-query+communityrequests-wishes-param-prop": "The wish properties to get.",
 	"apihelp-query+communityrequests-wishes-param-sort": "The wish property to sort by.",
 	"apihelp-query+communityrequests-wishes-param-dir": "The direction to sort by.",
+	"apihelp-query+communityrequests-wishes-param-seed": "The seed for the random order. Required when <var>$1sort</var> is <kbd>random</kbd>. Requests with the same seed return wishes in the same order.",
 	"apihelp-query+communityrequests-wishes-param-limit": "The maximum number of wishes to return.",
 	"apihelp-query+communityrequests-wishes-param-count": "Include a count of the total number of wishes in the response.",
 	"apihelp-query+communityrequests-wishes-param-start": "Only return wishes created on or after this timestamp.",
@@ -66,5 +67,6 @@
 	"apihelp-query+communityrequests-wishes-paramvalue-sort-created": "Sort by creation date",
 	"apihelp-query+communityrequests-wishes-paramvalue-sort-updated": "Sort by last updated date",
 	"apihelp-query+communityrequests-wishes-paramvalue-sort-votecount": "Sort by number of supporters",
-	"apihelp-query+communityrequests-wishes-paramvalue-sort-title": "Sort by title"
+	"apihelp-query+communityrequests-wishes-paramvalue-sort-title": "Sort by title",
+	"apihelp-query+communityrequests-wishes-paramvalue-sort-random": "Sort in a random order set by <var>$1seed</var>. <var>$1dir</var> is ignored."
 }

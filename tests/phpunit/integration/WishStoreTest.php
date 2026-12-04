@@ -199,6 +199,59 @@ class WishStoreTest extends MediaWikiIntegrationTestCase {
 		$this->assertSame( 4, $countAll );
 	}
 
+	public function testGetAllRandomSameSeedSameOrder(): void {
+		for ( $i = 1; $i <= 6; $i++ ) {
+			$this->insertTestWish( "Community Wishlist/W$i" );
+		}
+
+		$order = $this->getRandomOrder( 1 );
+		$this->assertArrayEquals(
+			[
+				'Community_Wishlist/W1',
+				'Community_Wishlist/W2',
+				'Community_Wishlist/W3',
+				'Community_Wishlist/W4',
+				'Community_Wishlist/W5',
+				'Community_Wishlist/W6',
+			],
+			$order
+		);
+		$this->assertSame( $order, $this->getRandomOrder( 1 ) );
+		$this->assertNotSame( $order, $this->getRandomOrder( 2 ) );
+	}
+
+	public function testGetAllRandomWithFilters(): void {
+		$this->insertTestWish( 'Community Wishlist/W1' );
+		$this->insertTestWish( 'Community Wishlist/W2', 'en', [ Wish::PARAM_STATUS => 'declined' ] );
+		$this->insertTestWish( 'Community Wishlist/W3', 'en', [ Wish::PARAM_TAGS => 'admins' ] );
+		$this->insertTestWish( 'Community Wishlist/W4', 'en', [ Wish::PARAM_TAGS => '' ] );
+
+		$this->assertArrayEquals(
+			[ 'Community_Wishlist/W1', 'Community_Wishlist/W3', 'Community_Wishlist/W4' ],
+			$this->getRandomOrder( 1 )
+		);
+		$this->assertSame(
+			[ 'Community_Wishlist/W2' ],
+			$this->getRandomOrder( 1, filters: [ AbstractWishlistEntity::PARAM_STATUSES => [ 'declined' ] ] )
+		);
+		$this->assertSame(
+			[ 'Community_Wishlist/W3' ],
+			$this->getRandomOrder( 1, filters: [ Wish::PARAM_TAGS => [ 'admins' ] ] )
+		);
+	}
+
+	public function testGetAllRandomLimitAndOffset(): void {
+		for ( $i = 1; $i <= 6; $i++ ) {
+			$this->insertTestWish( "Community Wishlist/W$i" );
+		}
+		$order = $this->getRandomOrder( 1 );
+
+		// Fetching in pages gives the same order as fetching everything at once.
+		$this->assertSame( array_slice( $order, 0, 4 ), $this->getRandomOrder( 1, 4 ) );
+		$this->assertSame( array_slice( $order, 4 ), $this->getRandomOrder( 1, 4, 4 ) );
+		$this->assertSame( [], $this->getRandomOrder( 1, 4, 8 ) );
+	}
+
 	public function testGetWishesLangFallbacks(): void {
 		$this->markTestSkippedIfExtensionNotLoaded( 'Translate' );
 
@@ -534,6 +587,30 @@ END;
 		$this->assertFalse(
 			$votesPageAfter->exists( IDBAccessObject::READ_LATEST ),
 			'Votes page should be deleted'
+		);
+	}
+
+	/**
+	 * @return string[] Page DB keys of the wishes that ::getAll() returns in random order.
+	 */
+	private function getRandomOrder(
+		int $seed,
+		int $limit = 50,
+		int $offset = 0,
+		array $filters = WishStore::FILTER_NONE,
+	): array {
+		return array_map(
+			static fn ( Wish $wish ) => $wish->getPage()->getDBkey(),
+			$this->getStore()->getAll(
+				'en',
+				WishStore::ORDER_BY_RANDOM,
+				WishStore::SORT_ASC,
+				$limit,
+				[ $offset ],
+				$filters,
+				WishStore::FETCH_WIKITEXT_NONE,
+				$seed,
+			)
 		);
 	}
 }

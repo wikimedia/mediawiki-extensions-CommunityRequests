@@ -47,6 +47,7 @@
 	"apihelp-query+communityrequests-wishes-param-prop": "{{doc-apihelp-param|query+wishes|prop}}",
 	"apihelp-query+communityrequests-wishes-param-sort": "{{doc-apihelp-param|query+wishes|sort}}",
 	"apihelp-query+communityrequests-wishes-param-dir": "{{doc-apihelp-param|query+wishes|dir}}",
+	"apihelp-query+communityrequests-wishes-param-seed": "{{doc-apihelp-param|query+wishes|seed}}",
 	"apihelp-query+communityrequests-wishes-param-limit": "{{doc-apihelp-param|query+wishes|limit}}",
 	"apihelp-query+communityrequests-wishes-param-count": "{{doc-apihelp-param|query+wishes|count}}",
 	"apihelp-query+communityrequests-wishes-param-start": "{{doc-apihelp-param|query+wishes|start}}",
@@ -68,5 +69,6 @@
 	"apihelp-query+communityrequests-wishes-paramvalue-sort-created": "{{doc-apihelp-paramvalue|query+wishes|sort|created}}",
 	"apihelp-query+communityrequests-wishes-paramvalue-sort-updated": "{{doc-apihelp-paramvalue|query+wishes|sort|updated}}",
 	"apihelp-query+communityrequests-wishes-paramvalue-sort-votecount": "{{doc-apihelp-paramvalue|query+wishes|sort|votecount}}",
-	"apihelp-query+communityrequests-wishes-paramvalue-sort-title": "{{doc-apihelp-paramvalue|query+wishes|sort|title}}"
+	"apihelp-query+communityrequests-wishes-paramvalue-sort-title": "{{doc-apihelp-paramvalue|query+wishes|sort|title}}",
+	"apihelp-query+communityrequests-wishes-paramvalue-sort-random": "{{doc-apihelp-paramvalue|query+wishes|sort|random}}"
 }

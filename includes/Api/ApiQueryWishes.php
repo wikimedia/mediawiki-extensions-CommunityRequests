@@ -22,6 +22,8 @@ use Wikimedia\ParamValidator\TypeDef\IntegerDef;
 
 class ApiQueryWishes extends ApiQueryBase {
 
+	private const SORT_RANDOM = 'random';
+
 	private bool $translateInstalled;
 
 	public function __construct(
@@ -42,17 +44,27 @@ class ApiQueryWishes extends ApiQueryBase {
 	public function execute() {
 		$params = $this->extractRequestParams();
 
+		$isRandom = $params['sort'] === self::SORT_RANDOM;
+		if ( $isRandom && $params['seed'] === null ) {
+			$this->dieWithError( [ 'apierror-missingparam', $this->encodeParamName( 'seed' ) ] );
+		}
+
 		$order = match ( $params['sort'] ) {
 			Wish::PARAM_CREATED => WishStore::createdField(),
 			Wish::PARAM_UPDATED => WishStore::updatedField(),
 			Wish::PARAM_TITLE => WishStore::titleField(),
 			Wish::PARAM_VOTE_COUNT => WishStore::voteCountField(),
+			self::SORT_RANDOM => WishStore::ORDER_BY_RANDOM,
 			default => throw new InvalidArgumentException( 'Invalid sort parameter.' ),
 		};
 
 		$offsetArg = null;
 		if ( isset( $params['continue'] ) ) {
-			$offsetArg = $this->parseContinueParamOrDie( $params['continue'], [ 'string', 'timestamp', 'int' ] );
+			$offsetArg = $this->parseContinueParamOrDie(
+				$params['continue'],
+				$isRandom ? [ 'int' ] : [ 'string', 'timestamp', 'int' ]
+			);
+			$this->dieContinueUsageIf( $isRandom && $offsetArg[0] < 0 );
 		}
 
 		$filterArg = array_filter( [
@@ -74,11 +86,13 @@ class ApiQueryWishes extends ApiQueryBase {
 			$params[Wish::PARAM_LANG] ?? $this->getLanguage()->getCode(),
 			$order,
 			$params['dir'] === 'ascending' ? WishStore::SORT_ASC : WishStore::SORT_DESC,
-			$params['limit'] + 1,
+			// The extra wish shows if there are more. The random order uses the count for that.
+			$isRandom ? $params['limit'] : $params['limit'] + 1,
 			$offsetArg,
 			$filterArg,
 			// Fetch fields that only live in wikitext, and only if requested.
 			$wikitextFields ? WishStore::FETCH_WIKITEXT_TRANSLATED : WishStore::FETCH_WIKITEXT_NONE,
+			$params['seed'],
 		);
 
 		$result = $this->getResult();
@@ -163,12 +177,23 @@ class ApiQueryWishes extends ApiQueryBase {
 			$result->addValue( [ 'query', $this->getModuleName() ], null, $wishData );
 		}
 
+		$count = $isRandom || $params['count'] ? $this->store->getCount( $filterArg ) : null;
+
+		if ( $isRandom ) {
+			// Edge case: A wish whose wiki page no longer exists is skipped, so a
+			// page of results with fewer wishes than the limit may not be the last.
+			$nextOffset = ( $offsetArg[0] ?? 0 ) + $params['limit'];
+			if ( $nextOffset < $count ) {
+				$this->setContinueEnumParameter( 'continue', (string)$nextOffset );
+			}
+		}
+
 		// If the count parameter is set, include the total number of wishes.
 		if ( $params['count'] ) {
 			$result->addValue(
 				[ 'query', "{$this->getModuleName()}-metadata" ],
 				'count',
-				$this->store->getCount( $filterArg )
+				$count
 			);
 		}
 
@@ -240,13 +265,22 @@ class ApiQueryWishes extends ApiQueryBase {
 					Wish::PARAM_UPDATED,
 					Wish::PARAM_TITLE,
 					Wish::PARAM_VOTE_COUNT,
+					self::SORT_RANDOM,
 				],
 				ApiBase::PARAM_HELP_MSG_PER_VALUE => [
 					Wish::PARAM_CREATED => "$apiHelpMsgPrefix-sort-created",
 					Wish::PARAM_UPDATED => "$apiHelpMsgPrefix-sort-updated",
 					Wish::PARAM_TITLE => "$apiHelpMsgPrefix-sort-title",
 					Wish::PARAM_VOTE_COUNT => "$apiHelpMsgPrefix-sort-votecount",
+					self::SORT_RANDOM => "$apiHelpMsgPrefix-sort-random",
 				],
+			],
+			'seed' => [
+				ParamValidator::PARAM_TYPE => 'integer',
+				IntegerDef::PARAM_MIN => 0,
+				// Mt19937 uses 32 bits of the seed. WishIndexTable.vue picks seeds in the same range.
+				IntegerDef::PARAM_MAX => 0xFFFFFFFF,
+				IntegerDef::PARAM_IGNORE_RANGE => false,
 			],
 			'dir' => [
 				ParamValidator::PARAM_DEFAULT => 'descending',

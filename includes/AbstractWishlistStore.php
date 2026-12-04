@@ -17,6 +17,8 @@ use MediaWiki\Title\Title;
 use MediaWiki\Title\TitleFormatter;
 use MediaWiki\Title\TitleParser;
 use Psr\Log\LoggerInterface;
+use Random\Engine\Mt19937;
+use Random\Randomizer;
 use RuntimeException;
 use stdClass;
 use Wikimedia\Rdbms\IConnectionProvider;
@@ -34,6 +36,7 @@ abstract class AbstractWishlistStore {
 	public const TITLE_MAX_BYTES = 255;
 	public const MAX_FOCUS_AREAS = 1000;
 	public const ORDER_BY_DEFAULT = null;
+	public const ORDER_BY_RANDOM = 'random';
 	public const SORT_ASC = SelectQueryBuilder::SORT_ASC;
 	public const SORT_DESC = SelectQueryBuilder::SORT_DESC;
 	public const FILTER_NONE = [];
@@ -345,16 +348,21 @@ abstract class AbstractWishlistStore {
 	 * Get a sorted list of wishlist entities in the given language.
 	 *
 	 * @param string $lang Requested language code.
-	 * @param ?string $orderBy Use AbstractWishlistStore::*field() static methods.
+	 * @param ?string $orderBy Use AbstractWishlistStore::*field() static methods,
+	 *   or self::ORDER_BY_RANDOM for a random order set by $seed.
 	 * @param string $sort Use AbstractWishlistStore::SORT_ASC or AbstractWishlistStore::SORT_DESC.
+	 *   Not used for the random order.
 	 * @param int $limit Limit the number of results.
 	 * @param ?array $offset As produced by ApiBase::parseContinueParamOrDie().
+	 *   The random order has no column to continue from, so it takes [ number of entities to skip ].
 	 * @param array $filters Filters to apply to the query. Keys can be 'tags', 'statuses', or 'focusareas'.
 	 * @param int $fetchWikitext Which fields to fetch from wikitext. One of:
 	 *   - self::FETCH_WIKITEXT_NONE - Default; the page content is not queried.
 	 *   - self::FETCH_WIKITEXT_RAW - Return fields that could contain <translate> tags and include them as-is.
 	 *   - self::FETCH_WIKITEXT_TRANSLATED - Query the translation subpage to return fields after being
 	 *       processed by Extension:Translate, i.e. with <translate> tags stripped out.
+	 * @param ?int $seed Seed for the random order. The order is the same for every call with
+	 *   the same seed and filters, until the set of matching entities changes.
 	 * @return AbstractWishlistEntity[]
 	 */
 	public function getAll(
@@ -365,12 +373,33 @@ abstract class AbstractWishlistStore {
 		?array $offset = null,
 		array $filters = self::FILTER_NONE,
 		int $fetchWikitext = self::FETCH_WIKITEXT_NONE,
+		?int $seed = null,
 	): array {
 		$dbr = $this->dbProvider->getReplicaDatabase( 'virtual-communityrequests' );
 		$langs = array_unique( [
 			$lang,
 			...$this->languageFallback->getAll( $lang ),
 		] );
+
+		$shuffledIds = null;
+		if ( $orderBy === self::ORDER_BY_RANDOM && $seed !== null ) {
+			$idSelect = $dbr->newSelectQueryBuilder()
+				->caller( __METHOD__ )
+				->select( static::pageField() )
+				->from( static::tableName() )
+				->where( [ static::entityTypeField() => $this->entityTypeId() ] )
+				->orderBy( static::pageField() );
+
+			$randomizer = new Randomizer( new Mt19937( $seed ) );
+			$allPageIds = $this->applyFilters( $dbr, $idSelect, $filters )->fetchFieldValues();
+			// @phan-suppress-next-line PhanParamTooManyInternal Wrong signature for shuffleArray in Phan < 6.0.11
+			$allShuffledIds = $randomizer->shuffleArray( $allPageIds );
+
+			$shuffledIds = array_slice( $allShuffledIds, $offset[0] ?? 0, $limit );
+			if ( !$shuffledIds ) {
+				return [];
+			}
+		}
 
 		$orderPrecedence = match ( $orderBy ) {
 			static::createdField() => [ static::createdField(), static::titleField(), static::voteCountField() ],
@@ -426,7 +455,9 @@ abstract class AbstractWishlistStore {
 		// Apply filters, in this class and optionally its two children.
 		$select = $this->applyFilters( $dbr, $select, $filters );
 
-		if ( $offset ) {
+		if ( $shuffledIds !== null ) {
+			$select->andWhere( [ static::pageField() => $shuffledIds ] );
+		} elseif ( $offset ) {
 			$conds = [];
 			foreach ( $orderPrecedence as $field ) {
 				$conds[$field] = match ( $field ) {
@@ -449,6 +480,12 @@ abstract class AbstractWishlistStore {
 			$lang,
 			$fetchWikitext,
 		);
+		if ( $shuffledIds !== null ) {
+			$positions = array_flip( $shuffledIds );
+			usort( $entities, static fn ( AbstractWishlistEntity $a, AbstractWishlistEntity $b ) =>
+				$positions[$a->getPage()->getId()] <=> $positions[$b->getPage()->getId()]
+			);
+		}
 		return array_slice( $entities, 0, $limit );
 	}
 

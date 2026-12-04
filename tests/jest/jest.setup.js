@@ -18,6 +18,7 @@ jest.mock(
 	() => ( { en: 'English', fr: 'French' } ),
 	{ virtual: true }
 );
+jest.mock( 'mediawiki.DateFormatter', () => ( { formatDate: jest.fn() } ), { virtual: true } );
 mw.confirmCloseWindow = jest.fn();
 mw.config.set = jest.fn();
 

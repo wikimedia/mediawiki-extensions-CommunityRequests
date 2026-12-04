@@ -262,6 +262,72 @@ class ApiQueryWishesTest extends ApiTestCase {
 		$this->assertArrayNotHasKey( 'continue', $ret );
 	}
 
+	public function testExecuteSortRandomWithContinue(): void {
+		for ( $i = 1; $i <= 5; $i++ ) {
+			$this->createTestWishWithApi( [ 'title' => "Test Wish $i" ] );
+		}
+
+		$params = [
+			'action' => 'query',
+			'list' => 'communityrequests-wishes',
+			'crwsort' => 'random',
+			'crwseed' => 1,
+			'crwlang' => 'en',
+			'crwlimit' => 2,
+		];
+
+		[ $ret ] = $this->doApiRequest( $params );
+		$this->assertCount( 2, $ret['query']['communityrequests-wishes'] );
+		$this->assertSame( '2', $ret['continue']['crwcontinue'] );
+		$titles = array_column( $ret['query']['communityrequests-wishes'], 'title' );
+
+		[ $ret ] = $this->doApiRequest( [ ...$params, 'crwcontinue' => '2' ] );
+		$this->assertCount( 2, $ret['query']['communityrequests-wishes'] );
+		$this->assertSame( '4', $ret['continue']['crwcontinue'] );
+		array_push( $titles, ...array_column( $ret['query']['communityrequests-wishes'], 'title' ) );
+
+		[ $ret ] = $this->doApiRequest( [ ...$params, 'crwcontinue' => '4' ] );
+		$this->assertCount( 1, $ret['query']['communityrequests-wishes'] );
+		$this->assertArrayNotHasKey( 'continue', $ret );
+		array_push( $titles, ...array_column( $ret['query']['communityrequests-wishes'], 'title' ) );
+
+		$this->assertArrayEquals(
+			[ 'Test Wish 1', 'Test Wish 2', 'Test Wish 3', 'Test Wish 4', 'Test Wish 5' ],
+			$titles
+		);
+	}
+
+	public function testExecuteSortRandomSameSeedSameOrder(): void {
+		for ( $i = 1; $i <= 6; $i++ ) {
+			$this->createTestWishWithApi( [ 'title' => "Test Wish $i" ] );
+		}
+		$params = [
+			'action' => 'query',
+			'list' => 'communityrequests-wishes',
+			'crwsort' => 'random',
+			'crwlang' => 'en',
+		];
+
+		[ $ret ] = $this->doApiRequest( [ ...$params, 'crwseed' => 1 ] );
+		$titles = array_column( $ret['query']['communityrequests-wishes'], 'title' );
+		$this->assertCount( 6, $titles );
+
+		[ $ret ] = $this->doApiRequest( [ ...$params, 'crwseed' => 1 ] );
+		$this->assertSame( $titles, array_column( $ret['query']['communityrequests-wishes'], 'title' ) );
+
+		[ $ret ] = $this->doApiRequest( [ ...$params, 'crwseed' => 2 ] );
+		$this->assertNotSame( $titles, array_column( $ret['query']['communityrequests-wishes'], 'title' ) );
+	}
+
+	public function testExecuteSortRandomWithoutSeed(): void {
+		$this->expectApiErrorCode( 'nocrwseed' );
+		$this->doApiRequest( [
+			'action' => 'query',
+			'list' => 'communityrequests-wishes',
+			'crwsort' => 'random',
+		] );
+	}
+
 	public function testExecuteWithCount(): void {
 		$this->createTestWishWithApi();
 		$this->createTestWishWithApi();

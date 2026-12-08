@@ -73,6 +73,7 @@
 	"communityrequests-support-updated": "Message shown after changing a vote.",
 	"communityrequests-support-removed": "Message shown after removing a vote.",
 	"communityrequests-optional-comment": "Form field label in the voting dialog window.",
+	"communityrequests-optional-comment-placeholder": "Placeholder text for the comment field in the voting dialog window. Only shown when voting for a wish.",
 	"communityrequests-support": "Primary button label in the voting dialog window. It describes an action: \"Express support for a wish, vote for a wish\".",
 	"communityrequests-wish-already-supported": "Text shown when a user has already voted for a wish.",
 	"communityrequests-focus-area-already-supported": "Text shown when a user has already voted for a focus area.",

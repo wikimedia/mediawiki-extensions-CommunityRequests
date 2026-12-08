@@ -53,6 +53,9 @@
 			<cdx-text-area
 				v-model="commentModel"
 				:disabled="submitting"
+				:placeholder="isWishPage ?
+					$i18n( 'communityrequests-optional-comment-placeholder' ).text() :
+					undefined"
 			></cdx-text-area>
 			<template #label>
 				{{ $i18n( 'communityrequests-optional-comment' ).text() }}

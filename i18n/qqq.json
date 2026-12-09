@@ -4,6 +4,7 @@
 			"Amire80",
 			"McDutchie",
 			"SaldırganSincap",
+			"Srf123",
 			"Woytecr"
 		]
 	},
@@ -116,7 +117,7 @@
 	"communityrequests-tags-more": "Link text shown on wishes page in the tags column when a wish has more than 3 tags.\n\nParameters:\n* $1 — Number of tags beyond 3 in a wish.",
 	"communityrequests-tag-admins": "A keyword or phrase used for categorization and filtering of wishes.",
 	"communityrequests-tag-bots-gadgets": "A keyword or phrase used for categorization and filtering of wishes.",
-	"communityrequests-tag-categories": "A keyword or phrase used for categorization and filtering of wishes.",
+	"communityrequests-tag-categories": "A keyword or phrase used for categorization and filtering of wishes.\n\n{{Identical|Category}}",
 	"communityrequests-tag-citations": "A keyword or phrase used for categorization and filtering of wishes.",
 	"communityrequests-tag-editing": "A keyword or phrase used for categorization and filtering of wishes.",
 	"communityrequests-tag-hackathonable": "A keyword or phrase used for categorization and filtering of wishes. It means that it's possible to work it at a hackathon.",

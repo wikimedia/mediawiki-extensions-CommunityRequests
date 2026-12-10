@@ -9,7 +9,6 @@
 		<p>
 			<cdx-toggle-switch
 				v-model="enabled"
-				:disabled="inProgress > 0"
 				@update:model-value="onToggle"
 			>
 				<span v-i18n-html:communityrequests-translation-switch>
@@ -71,6 +70,8 @@ module.exports = exports = defineComponent( {
 		// Functions
 
 		let currentRun = Promise.resolve();
+		// Lets an older run notice that the toggle changed and stop.
+		let latestRunId = 0;
 
 		/**
 		 * Queue a run so that the wikipage.content hook can't start a parallel one.
@@ -79,14 +80,21 @@ module.exports = exports = defineComponent( {
 		 */
 		function onToggle() {
 			// Catch so that one failed run doesn't block all later runs.
-			currentRun = currentRun.then( applyToggle ).catch( mw.log.error );
+			const runId = ++latestRunId;
+			currentRun = currentRun.then( () => applyToggle( runId ) ).catch( mw.log.error );
 			return currentRun;
 		}
 
-		async function applyToggle() {
+		async function applyToggle( runId ) {
+			if ( runId !== latestRunId ) {
+				return;
+			}
 			storage.set( storageName, enabled.value ? '1' : '0' );
 			errorText.value = '';
 			for ( const node of translatableNodes.value ) {
+				if ( runId !== latestRunId ) {
+					return;
+				}
 				if ( !node.isConnected ) {
 					// May have been removed since being queried in init.js
 					continue;
@@ -129,10 +137,14 @@ module.exports = exports = defineComponent( {
 					}
 					node.langOriginal = node.lang;
 					node.dirOriginal = node.dir;
-					node.parentElement.lang = props.targetLang;
-					node.parentElement.dir = props.targetLangDir;
 					translatedNodeCount.value++;
 					node.nodeValueTranslated = translatedHtml;
+					if ( runId !== latestRunId ) {
+						// Toggled meanwhile: keep the translation for later, but don't show it.
+						return;
+					}
+					node.parentElement.lang = props.targetLang;
+					node.parentElement.dir = props.targetLangDir;
 					node.nodeValue = node.nodeValueTranslated;
 				}
 			}

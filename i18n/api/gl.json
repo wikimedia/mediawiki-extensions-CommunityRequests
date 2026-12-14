@@ -45,6 +45,7 @@
 	"apihelp-query+communityrequests-wishes-param-prop": "Que propiedades do desexo obter.",
 	"apihelp-query+communityrequests-wishes-param-sort": "A propiedade do desexo pola que ordenar.",
 	"apihelp-query+communityrequests-wishes-param-dir": "A dirección pola que ordenar.",
+	"apihelp-query+communityrequests-wishes-param-seed": "A semente para a orde aleatoria. Obrigatorio cando <var>$1sort</var> é <kbd>random</kbd>. As solicitudes coa mesma semente devolven os desexos na mesma orde.",
 	"apihelp-query+communityrequests-wishes-param-limit": "Número máximo de desexos a devolver.",
 	"apihelp-query+communityrequests-wishes-param-count": "Inclúe unha conta do número total de desexos na resposta.",
 	"apihelp-query+communityrequests-wishes-param-start": "Devolver só os desexos creados nesta marca de tempo ou despois.",
@@ -66,5 +67,6 @@
 	"apihelp-query+communityrequests-wishes-paramvalue-sort-created": "Ordenar por data de creación",
 	"apihelp-query+communityrequests-wishes-paramvalue-sort-updated": "Ordenar por data da última actualización",
 	"apihelp-query+communityrequests-wishes-paramvalue-sort-votecount": "Ordenar por número de incondicionais",
-	"apihelp-query+communityrequests-wishes-paramvalue-sort-title": "Ordenar por título"
+	"apihelp-query+communityrequests-wishes-paramvalue-sort-title": "Ordenar por título",
+	"apihelp-query+communityrequests-wishes-paramvalue-sort-random": "Ordenar nunha orde aleatoria establecida por <var>$1seed</var>. Ignórase <var>$1dir</var>."
 }

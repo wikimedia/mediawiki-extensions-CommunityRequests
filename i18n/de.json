@@ -70,6 +70,7 @@
 	"communityrequests-support-updated": "{{#FORMAL:Deine|Ihre}} Unterstützerstimme wurde aktualisiert.",
 	"communityrequests-support-removed": "{{#FORMAL:Deine|Ihre}} Unterstützerstimme wurde entfernt.",
 	"communityrequests-optional-comment": "Optionaler Kommentar",
+	"communityrequests-optional-comment-placeholder": "Warum du diesen Wunsch unterstützt, Angaben dazu, was du benötigst, oder sonstige Anmerkungen",
 	"communityrequests-support": "Unterstütze ich",
 	"communityrequests-wish-already-supported": "Du hast diesen Wunsch bereits unterstützt.",
 	"communityrequests-focus-area-already-supported": "Du hast diesen Schwerpunkt bereits unterstützt.",

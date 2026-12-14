@@ -45,6 +45,7 @@
 	"apihelp-query+communityrequests-wishes-param-prop": "Astaamaha rabitaanka ee la rabo in la helo.",
 	"apihelp-query+communityrequests-wishes-param-sort": "Astaamaha rabitaanka ee lagu kala soocayo.",
 	"apihelp-query+communityrequests-wishes-param-dir": "Jiheynta lagu kala soocayo.",
+	"apihelp-query+communityrequests-wishes-param-seed": "Abuurka kala horraynta aan kala sooca lahayn. Waa khasab marka <var>$1sort</var> uu yahay <kbd>random</kbd>. Codsiyada leh isla abuurka waxay rabitaannada u soo celiyaan isla kala-horraynta.",
 	"apihelp-query+communityrequests-wishes-param-limit": "Tirada ugu badan ee rabitaannada ee la soo celinayo.",
 	"apihelp-query+communityrequests-wishes-param-count": "Ku dar tirada guud ee rabitaannada ee jawaabta.",
 	"apihelp-query+communityrequests-wishes-param-start": "Kaliya soo celi rabitaannada la abuuray waqtigan ama wixii ka dambeeyay.",
@@ -66,5 +67,6 @@
 	"apihelp-query+communityrequests-wishes-paramvalue-sort-created": "U kala sooc taariikhda la abuuray",
 	"apihelp-query+communityrequests-wishes-paramvalue-sort-updated": "U kala sooc siday u kala dambaysay taariikhda la cusboonaysiiyay",
 	"apihelp-query+communityrequests-wishes-paramvalue-sort-votecount": "Ku kala sooc tirada taageerayaasha",
-	"apihelp-query+communityrequests-wishes-paramvalue-sort-title": "Ku kala sooc cinwaan ahaan"
+	"apihelp-query+communityrequests-wishes-paramvalue-sort-title": "Ku kala sooc cinwaan ahaan",
+	"apihelp-query+communityrequests-wishes-paramvalue-sort-random": "U kala hormari si aan kala sooc lahayn iyadoo la adeegsanayo <var>$1seed</var>. <var>$1dir</var> waa la iska indhatirayaa."
 }

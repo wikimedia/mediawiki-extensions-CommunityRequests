@@ -1,0 +1,9 @@
+{
+	"@metadata": {
+		"authors": [
+			"Eleassar"
+		]
+	},
+	"apihelp-query+communityrequests-wishes-param-seed": "Seme za naključni vrstni red. Zahtevano, kadar je <var>$1sort</var> <kbd>random</kbd>. Zahtevki z enakim semenom vrnejo želje v istem vrstnem redu.",
+	"apihelp-query+communityrequests-wishes-paramvalue-sort-random": "Razvrstitev v naključnem vrstnem redu, ki ga določa <var>$1seed</var>. <var>$1dir</var> se prezre."
+}

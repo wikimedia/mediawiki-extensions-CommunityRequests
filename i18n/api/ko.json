@@ -47,6 +47,7 @@
 	"apihelp-query+communityrequests-wishes-param-prop": "가져올 소원 속성입니다.",
 	"apihelp-query+communityrequests-wishes-param-sort": "정렬에 사용할 소원 속성입니다.",
 	"apihelp-query+communityrequests-wishes-param-dir": "정렬 방향입니다.",
+	"apihelp-query+communityrequests-wishes-param-seed": "무작위 순서 지정을 위한 시드 값입니다. <var>$1sort</var>가 <kbd>random</kbd>일 때 필수입니다. 동일한 시드를 사용한 요청은 결과를 동일한 순서로 반환합니다.",
 	"apihelp-query+communityrequests-wishes-param-limit": "반환할 소원의 최대 수입니다.",
 	"apihelp-query+communityrequests-wishes-param-count": "답변에 소원의 총 갯수를 포함합니다.",
 	"apihelp-query+communityrequests-wishes-param-start": "이 타임스탬프 이후에 만들어진 요청만 반환합니다.",
@@ -68,5 +69,6 @@
 	"apihelp-query+communityrequests-wishes-paramvalue-sort-created": "만든 날짜순으로 정렬",
 	"apihelp-query+communityrequests-wishes-paramvalue-sort-updated": "마지막 갱신일로 정렬",
 	"apihelp-query+communityrequests-wishes-paramvalue-sort-votecount": "지지자 수 순으로 정렬",
-	"apihelp-query+communityrequests-wishes-paramvalue-sort-title": "제목순으로 정렬"
+	"apihelp-query+communityrequests-wishes-paramvalue-sort-title": "제목순으로 정렬",
+	"apihelp-query+communityrequests-wishes-paramvalue-sort-random": "<var>$1seed</var>로 설정된 임의의 순서로 정렬합니다. <var>$1dir</var>는 무시됩니다."
 }

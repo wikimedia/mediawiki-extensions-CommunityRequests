@@ -49,6 +49,7 @@
 	"apihelp-query+communityrequests-wishes-param-prop": "要获取的属性。",
 	"apihelp-query+communityrequests-wishes-param-sort": "作为排序顺序的愿望属性。",
 	"apihelp-query+communityrequests-wishes-param-dir": "排序的方向。",
+	"apihelp-query+communityrequests-wishes-param-seed": "随机排序种子。当<var>$$1sort</var>为<kbd>random</kbd>时必填。使用相同种子的请求会按相同顺序返回愿望。",
 	"apihelp-query+communityrequests-wishes-param-limit": "回传的愿望数量上限。",
 	"apihelp-query+communityrequests-wishes-param-count": "回应中包含愿望总数。",
 	"apihelp-query+communityrequests-wishes-param-start": "仅返回在此时间戳或之后创建的愿望。",
@@ -70,5 +71,6 @@
 	"apihelp-query+communityrequests-wishes-paramvalue-sort-created": "按创建日期排序",
 	"apihelp-query+communityrequests-wishes-paramvalue-sort-updated": "按最后更新日期排序",
 	"apihelp-query+communityrequests-wishes-paramvalue-sort-votecount": "按支持者人数排序",
-	"apihelp-query+communityrequests-wishes-paramvalue-sort-title": "按标题排序"
+	"apihelp-query+communityrequests-wishes-paramvalue-sort-title": "按标题排序",
+	"apihelp-query+communityrequests-wishes-paramvalue-sort-random": "按<var>$1seed</var>的设置随机排序。忽略<var>$1dir</var>。"
 }

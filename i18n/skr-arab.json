@@ -1,11 +1,13 @@
 {
 	"@metadata": {
 		"authors": [
-			"Saraiki"
+			"Saraiki",
+			"Tauqeerkhansurani"
 		]
 	},
 	"communityrequests-wishtype-bug-label": "بگ رپورٹ",
 	"communityrequests-wishtype-unknown-label-short": "نامعلوم",
+	"communityrequests-audience-description": "بیان کرو جو ایہ کہڑے ورتکار گروہ تے صورتحال کوں سب توں ودھ متاثر کریسے",
 	"communityrequests-close": "بند کرو",
 	"communityrequests-save": "تبدیلیاں محفوظ کرو",
 	"communityrequests-optional-comment": "اختیاری تبصرہ",
@@ -20,6 +22,7 @@
 	"communityrequests-status-focus-area-declined": "انکار تھی ڳیا",
 	"communityrequests-status-focus-area-done": "تھی ڳیا",
 	"communityrequests-wish-description-heading": "تفصیل",
+	"communityrequests-tag-watchlist-rc": "ݙیکھ تندیر تے حالیہ تبدیلیاں",
 	"communityrequests-wish-other-details-heading": "ٻیاں تفیلاں",
 	"communityrequests-wish-created": "بݨ ڳیا",
 	"communityrequests-wish-proposer": "مصنف",
@@ -35,5 +38,8 @@
 	"communityrequests-focus-area-owners": "مالک",
 	"communityrequests-focus-area-volunteers": "برادری دے ارکان",
 	"communityrequests-translation-errors": "ہک خرابی تھی ڳئی:",
-	"communityrequests-support-label": "رہنمائی"
+	"communityrequests-support-label": "رہنمائی",
+	"communityrequests-error-category-desc": "ایں ونکی دے ورقے Community Wishlist خواہشاں یا توجہ دے شعبے ہن جیندے وچ غلطیاں ہن۔",
+	"communityrequests-wish-category-desc": "ایں ونکی دے ورقے Community Wishlist خواہشاں ہن۔",
+	"communityrequests-focus-area-category-desc": "ایں ونکی دے ورقے Community Wishlist توجہ دے شعبے ہن۔"
 }

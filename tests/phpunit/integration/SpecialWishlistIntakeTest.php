@@ -117,9 +117,8 @@ class SpecialWishlistIntakeTest extends SpecialPageTestBase {
 
 	public function testEditExistingThrowsNoException(): void {
 		$wish = $this->insertTestWish();
-		$this->resetCount();
-		$this->executeSpecialPage( $wish->getPage()->getId(), null, 'en', $wish->getProposer() );
-		$this->expectNotToPerformAssertions();
+		[ $html ] = $this->executeSpecialPage( $wish->getPage()->getId(), null, 'en', $wish->getProposer() );
+		$this->assertStringContainsString( 'ext-communityrequests-intake-form', $html );
 	}
 
 	public function testEditExistingHasTranslateTags(): void {

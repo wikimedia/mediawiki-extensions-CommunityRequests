@@ -9,6 +9,7 @@ use MediaWiki\Extension\CommunityRequests\Vote\VoteStore;
 use MediaWiki\Extension\CommunityRequests\Wish\Wish;
 use MediaWiki\Extension\CommunityRequests\Wish\WishStore;
 use MediaWiki\MainConfigNames;
+use MediaWiki\Title\Title;
 use MediaWiki\User\User;
 use MediaWikiIntegrationTestCase;
 use Wikimedia\ObjectCache\EmptyBagOStuff;
@@ -132,7 +133,7 @@ class VoteStoreTest extends MediaWikiIntegrationTestCase {
 			'Community Wishlist/W123/Votes',
 			"{{#CommunityRequests:vote|userid=1|comment=Vote without entity|timestamp=2025-06-06T12:00:00Z}}"
 		);
-		$this->expectNotToPerformAssertions();
+		$this->assertNull( $this->getStore()->get( Title::newFromText( 'Community Wishlist/W123' ) ) );
 	}
 
 	public function testVoteWithUsername(): void {

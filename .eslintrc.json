@@ -3,7 +3,6 @@
 	"extends": [
 		"wikimedia/client",
 		"wikimedia/jquery",
-		"wikimedia/vue3/es2017",
 		"wikimedia/mediawiki"
 	],
 	"parserOptions": {

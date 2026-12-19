@@ -29,11 +29,13 @@ class Vote {
 		self::PARAM_TIMESTAMP,
 	];
 
+	protected readonly string $timestamp;
+
 	public function __construct(
 		protected AbstractWishlistEntity $entity,
 		protected UserIdentity $user,
 		protected string $comment = '',
-		protected ?string $timestamp = null
+		?string $timestamp = null
 	) {
 		$this->timestamp = $timestamp ?? MWTimestamp::now( TS_ISO_8601 );
 	}

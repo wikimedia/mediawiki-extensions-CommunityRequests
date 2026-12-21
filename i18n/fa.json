@@ -221,6 +221,7 @@
 	"communityrequests-translate-title-disabled-reason": "صفحات فهرست آرزوی جامعه، عنوان نمایشی قابل ترجمه مخصوص به خود را دارند.",
 	"communityrequests-log-name": "سیاههٔ فهرست آرزوی جامعه",
 	"log-description-communityrequests": "این صفحه فهرستی از اقدامات قابل توجه مربوط به خواسته‌ها و حوزه‌های تمرکز فهرست آرزوهای جامعه را ارائه می‌دهد.",
+	"log-action-filter-communityrequests": "نوع کنش:",
 	"echo-category-title-communityrequests-notification": "فهرست آرزوی جامعه",
 	"echo-pref-tooltip-communityrequests-notification": "در مورد به‌روزرسانی‌های مربوط به آرزوها و حوزه‌های تمرکز در فهرست آرزوی جامعه که در آنها مشترک شده‌ام، به من اطلاع بده.",
 	"communityrequests-notification-header": "به‌روزرسانی به «$1»",

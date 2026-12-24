@@ -1,7 +1,8 @@
 {
 	"@metadata": {
 		"authors": [
-			"Stefan2255"
+			"Stefan2255",
+			"Sabelöga"
 		]
 	},
 	"communityrequests-desc": "Ett system för att hantera en wiki-gemenskapens tekniska förslag och förfrågningar.",
@@ -186,7 +187,7 @@
 	"communityrequests-focus-area-voting-not-logged-in": "Vänligen logga in för att stödja denna önskan",
 	"communityrequests-focus-area-voters-heading": "Anhängare av denna önskan",
 	"communityrequests-focus-area-no-votes": "Inga anhängare än.",
-	"communityrequests-translation-translatable": "Den här sidan innehåller text som inte finns i $1.",
+	"communityrequests-translation-translatable": "Den här sidan innehåller text som inte finns på $1.",
 	"communityrequests-translation-switch": "Översätt det automatiskt med [https://www.mediawiki.org/wiki/Special:MyLanguage/MinT Wikimedias maskinöversättningsverktyg].",
 	"communityrequests-translation-progress": "Översatte $1 av $2 {{PLURAL:$2|del|delar}} av texten.",
 	"communityrequests-translation-errors": "Ett fel uppstod",

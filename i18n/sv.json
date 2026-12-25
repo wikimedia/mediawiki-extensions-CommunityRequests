@@ -1,7 +1,8 @@
 {
 	"@metadata": {
 		"authors": [
-			"Stefan2255"
+			"Stefan2255",
+			"Sabelöga"
 		]
 	},
 	"communityrequests-desc": "Ett system för att hantera en wiki-gemenskapens tekniska förslag och förfrågningar.",
@@ -15,6 +16,10 @@
 	"communityrequests-focus-area-not-found": "Fokusområdet [[$1|$2]] hittades inte, är inte ett giltigt ID eller skapades inte via [[Special:EditFocusArea]].",
 	"communityrequests-form-error": "Något gick fel. Försök att spara igen, eller be om hjälp på [[$1|diskussionssidan]].",
 	"communityrequests-intake-focus-area": "Fokusområde",
+	"communityrequests-baselang-no-results": "Inga resultat",
+	"communityrequests-wish-baselang": "Språket som denna önskan är skriven på",
+	"communityrequests-focus-area-baselang": "Språk som detta fokusområde är skrivet på",
+	"communityrequests-baselang-error": "Välj ett giltigt språk.",
 	"communityrequests-description": "Beskriv ditt problem",
 	"communityrequests-description-description": "Förklara i detalj vilken önskan eller vilket problem du åtgärdar.",
 	"communityrequests-title-label": "Titel",
@@ -93,6 +98,9 @@
 	"communityrequests-status-focus-area-in-progress": "Pågående",
 	"communityrequests-status-focus-area-done": "Klar",
 	"communityrequests-status-focus-area-unknown": "Okänd",
+	"communityrequests-declined-additional-reason": "Ytterligare avvisad parameter",
+	"communityrequests-declined-reason": "Avvisad av orsak",
+	"communityrequests-declined-reason-field-description": "Se [[$1|avvisningsmallen]] för mer information om \"Avvisad av orsak\" och alternativ för \"Ytterligare avvisad parameter\".",
 	"communityrequests-error-invalid-status": "Ogiltig status: \"$1\"",
 	"communityrequests-edit-wish": "Redigera önskan",
 	"communityrequests-discuss-wish": "Diskutera den här önskan",
@@ -106,6 +114,7 @@
 	"communityrequests-tag-categories": "Kategorier",
 	"communityrequests-tag-citations": "Citat",
 	"communityrequests-tag-editing": "Redigering",
+	"communityrequests-tag-hackathonable": "Hackathonbar",
 	"communityrequests-tag-ios": "Wikipedia iOS-appen",
 	"communityrequests-tag-android": "Wikipedia Android-appen",
 	"communityrequests-tag-mobile-web": "Mobil webb",
@@ -186,7 +195,7 @@
 	"communityrequests-focus-area-voting-not-logged-in": "Vänligen logga in för att stödja denna önskan",
 	"communityrequests-focus-area-voters-heading": "Anhängare av denna önskan",
 	"communityrequests-focus-area-no-votes": "Inga anhängare än.",
-	"communityrequests-translation-translatable": "Den här sidan innehåller text som inte finns i $1.",
+	"communityrequests-translation-translatable": "Den här sidan innehåller text som inte finns på $1.",
 	"communityrequests-translation-switch": "Översätt det automatiskt med [https://www.mediawiki.org/wiki/Special:MyLanguage/MinT Wikimedias maskinöversättningsverktyg].",
 	"communityrequests-translation-progress": "Översatte $1 av $2 {{PLURAL:$2|del|delar}} av texten.",
 	"communityrequests-translation-errors": "Ett fel uppstod",
@@ -228,6 +237,7 @@
 	"communityrequests-vote-add-summary": "Lägger till stödröst",
 	"communityrequests-vote-update-summary": "Uppdaterar stödröstning",
 	"communityrequests-vote-remove-summary": "Tar bort stödröst",
+	"communityrequests-votes-delete-page-summary": "Radera röstsida efter att en entitet raderats",
 	"communityrequests-wish-count": "$1 {{PLURAL:$2|önskan|önskningar}}",
 	"communityrequests-vote-count": "$1 {{PLURAL:$2|anhängare}}",
 	"communityrequests-wish-talk-subtitle": "Diskussion för $1 föreslagen av $2",
@@ -245,5 +255,15 @@
 	"logentry-communityrequests-wish-status-change": "$1 {{GENDER:$2|ändrade}} statusen för \"$3\" från \"$4\" till \"$5\"",
 	"logentry-communityrequests-wish-focusarea-change": "$1 {{GENDER:$2|ändrade}} fokusområdet för \"$3\" från \"$4\" till \"$5\"",
 	"logentry-communityrequests-focus-area-create": "$1 {{GENDER:$2|skapade}} fokusområdet \"$3\"",
-	"logentry-communityrequests-focus-area-status-change": "$1 {{GENDER:$2|ändrade}} statusen för \"$3\" från \"$4\" till \"$5\""
+	"logentry-communityrequests-focus-area-status-change": "$1 {{GENDER:$2|ändrade}} statusen för \"$3\" från \"$4\" till \"$5\"",
+	"echo-category-title-communityrequests-notification": "Gemenskapens önskelista",
+	"echo-pref-tooltip-communityrequests-notification": "Meddela mig om uppdateringar av önskningar och fokusområden i gemenskapens önskelista som jag prenumererar på.",
+	"communityrequests-notification-header": "Uppdatera til \"$1\".",
+	"communityrequests-notification-bundled": "Uppdateringar av gemenskapens önskelista",
+	"communityrequests-notification-wish-status-change": "Status ändrades till \"$1\".",
+	"communityrequests-notification-wish-focusarea-change": "Tilldelades fokusområdet \"$1\".",
+	"communityrequests-notification-wish-focusarea-unassigned": "Icke-tilldelad från fokusområdet \"$1\".",
+	"communityrequests-notification-focus-area-status-change": "Status ändrades till \"$1\".",
+	"communityrequests-notification-focus-area-wish-added": "La till \"$1\".",
+	"communityrequests-notification-focus-area-wish-removed": "Tog bort \"$1\"."
 }

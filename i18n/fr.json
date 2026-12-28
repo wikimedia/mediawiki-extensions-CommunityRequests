@@ -258,7 +258,7 @@
 	"communityrequests-vote-remove-summary": "Retirez votre vote de soutien",
 	"communityrequests-votes-delete-page-summary": "Suppression de la page des votes après suppression de l'entité",
 	"communityrequests-wish-count": "$1 {{PLURAL:$2| souhait|souhaits}}",
-	"communityrequests-vote-count": "$1 {{PLURAL:$2| supporter|supporters}}",
+	"communityrequests-vote-count": "$1 {{PLURAL:$2|soutien|soutiens}}",
 	"communityrequests-wish-talk-subtitle": "Discussion pour $1 proposé par $2",
 	"communityrequests-focus-area-talk-subtitle": "Discussion pour $1",
 	"communityrequests-translate-title-disabled-reason": "Les pages de la liste de souhaits de la communauté ont leur propre titre d'affichage traduisible.",

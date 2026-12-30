@@ -25,7 +25,7 @@
 	"communityrequests-title-error": "Gitt wgl. e Wäert fir dëst Feld an (tëscht $1 a(n) $2 {{PLURAL:$2|Zeechen}}).",
 	"communityrequests-description-error": "Gitt wgl. e Wäert fir dat hei Feld un ($1 oder méi {{PLURAL:$1|Zeechen}}).",
 	"communityrequests-wishtype-label": "Wat fir een Typ beschreift Äre Wonsch am beschten?",
-	"communityrequests-wishtype-feature-label": "Funktiouns-Ufro",
+	"communityrequests-wishtype-feature-label": "Funktiounswonsch",
 	"communityrequests-wishtype-feature-description": "Fir wëllt nei Funktionalitéiten a Funktiounen, déi et nach net gëtt.",
 	"communityrequests-wishtype-bug-label": "Feelermeldung",
 	"communityrequests-wishtype-bug-description": "Dir wëllt e Problemer oder Feeler vun enger besteeënder Funktioun geléist hunn.",

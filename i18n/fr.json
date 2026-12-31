@@ -231,5 +231,5 @@
 	"communityrequests-vote-update-summary": "Mise à jour du vote de soutien",
 	"communityrequests-vote-remove-summary": "Retirez votre vote de soutien",
 	"communityrequests-wish-count": "$1 {{PLURAL:$2| souhait|souhaits}}",
-	"communityrequests-vote-count": "$1 {{PLURAL:$2| supporter|supporters}}"
+	"communityrequests-vote-count": "$1 {{PLURAL:$2|soutien|soutiens}}"
 }

@@ -43,7 +43,7 @@
 	"communityrequests-audience-label": "کاربران تأثیرپذیر اصلی",
 	"communityrequests-audience-description": "گروه کاربری یا موقعیتی را که این خواسته بیشترین تأثیر را بر آن دارد توصیف کنید",
 	"communityrequests-audience-error": "لطفاً در این جعبه مقداری وارد کنید (بین $1 و $2 {{PLURAL:$2|نویسه}}).",
-	"communityrequests-phabricator-label": "وظایف فابریکاتور",
+	"communityrequests-phabricator-label": "وظیفه‌های فابریکاتور",
 	"communityrequests-phabricator-desc": "شناسه یا نشانی وظیفه‌های فابریکاتور را وارد کنید.",
 	"communityrequests-phabricator-chip-desc": "فهرستی از شناسه‌های وظیفه‌های فابریکاتور.",
 	"communityrequests-wish-create-success": "خواستهٔ شما ثبت شد.",
